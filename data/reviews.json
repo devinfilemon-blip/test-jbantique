@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "src": "/reviews/review-1.svg",
+    "alt": "WhatsApp message review — authentic British India coin",
+    "sortOrder": 0,
+    "createdAt": "2026-06-01T10:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "src": "/reviews/review-2.svg",
+    "alt": "WhatsApp message review — world banknote bundle delivery",
+    "sortOrder": 1,
+    "createdAt": "2026-06-01T10:00:00.000Z"
+  },
+  {
+    "id": "3",
+    "src": "/reviews/review-3.svg",
+    "alt": "WhatsApp message review — Indian coins set order",
+    "sortOrder": 2,
+    "createdAt": "2026-06-01T10:00:00.000Z"
+  },
+  {
+    "id": "4",
+    "src": "/reviews/review-4.svg",
+    "alt": "WhatsApp message review — fancy banknote purchase",
+    "sortOrder": 3,
+    "createdAt": "2026-06-01T10:00:00.000Z"
+  }
+]

@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id             String   @id
+  name           String
+  price          Float
+  description    String   @db.Text
+  image          String
+  images         String?  @db.Text
+  country        String
+  category       String
+  subcategory    String
+  subcategories  String?  @db.Text
+  year           String
+  rarity         String
+  condition      String
+  compareAtPrice Float?
+  featured       Boolean  @default(false)
+  isNewArrival   Boolean  @default(false)
+  isTrending     Boolean  @default(false)
+  stock          Int      @default(1)
+  soldOut        Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  @@map("product")
+}
+
+model Order {
+  id              String      @id
+  orderNumber     Int         @unique
+  subtotal        Float
+  shipping        Float
+  total           Float
+  shippingAddress String   @db.Text
+  status          String
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+
+  @@map("order")
+}
+
+model OrderItem {
+  id        String @id @default(uuid())
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  name      String
+  price     Float
+  image     String
+  quantity  Int
+
+  @@map("orderitem")
+}
+
+model User {
+  id           String   @id
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  createdAt    DateTime @default(now())
+
+  @@map("user")
+}
+
+model WishlistItem {
+  id        String   @id @default(uuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@index([userId])
+  @@map("wishlistitem")
+}
+
+model Review {
+  id        String   @id
+  src       String
+  alt       String
+  sortOrder Int
+  createdAt DateTime @default(now())
+
+  @@map("review")
+}
+
+model BlogPost {
+  id        String   @id
+  title     String
+  slug      String   @unique
+  excerpt   String   @db.Text
+  content   String   @db.Text
+  image     String?
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("blogpost")
+}

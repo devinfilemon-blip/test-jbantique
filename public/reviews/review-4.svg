@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="780" viewBox="0 0 390 780">
+  <rect width="390" height="780" fill="#0b141a"/>
+  <rect width="390" height="88" fill="#1f2c34"/>
+  <circle cx="52" cy="44" r="22" fill="#25d366"/>
+  <text x="52" y="50" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">PS</text>
+  <text x="88" y="38" fill="#e9edef" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Priya S.</text>
+  <text x="88" y="58" fill="#8696a0" font-family="Segoe UI, Arial, sans-serif" font-size="12">online</text>
+  <rect x="24" y="110" width="270" height="72" rx="12" fill="#202c33"/>
+  <text x="40" y="138" fill="#e9edef" font-family="Segoe UI, Arial, sans-serif" font-size="14">Fancy banknote received!</text>
+  <text x="40" y="160" fill="#e9edef" font-family="Segoe UI, Arial, sans-serif" font-size="14">Serial number exactly as shown =ø</text>
+  <text x="270" y="170" fill="#8696a0" font-family="Segoe UI, Arial, sans-serif" font-size="11">11:02 AM</text>
+  <rect x="110" y="200" width="256" height="88" rx="12" fill="#005c4b"/>
+  <text x="126" y="228" fill="#e9edef" font-family="Segoe UI, Arial, sans-serif" font-size="14">Great! Enjoy your fancy note.</text>
+  <text x="126" y="250" fill="#e9edef" font-family="Segoe UI, Arial, sans-serif" font-size="14">Check our new arrivals for more.</text>
+  <text x="342" y="276" fill="#8696a0" font-family="Segoe UI, Arial, sans-serif" font-size="11">11:03</text>
+  <rect x="24" y="306" width="290" height="72" rx="12" fill="#202c33"/>
+  <text x="40" y="334" fill="#e9edef" font-family="Segoe UI, Arial, sans-serif" font-size="14">Already shared with my collector</text>
+  <text x="40" y="356" fill="#e9edef" font-family="Segoe UI, Arial, sans-serif" font-size="14">group. Will buy again soon d</text>
+  <text x="290" y="366" fill="#8696a0" font-family="Segoe UI, Arial, sans-serif" font-size="11">11:05 AM</text>
+</svg>

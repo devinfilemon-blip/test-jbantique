@@ -1,0 +1,18 @@
+export const COMMON_COUNTRIES = [
+  "India",
+  "USA",
+  "United Kingdom",
+  "Canada",
+  "Australia",
+  "Germany",
+  "France",
+  "Japan",
+  "China",
+  "Singapore",
+  "UAE",
+  "Sri Lanka",
+  "Nepal",
+  "Pakistan",
+  "Bangladesh",
+  "Other",
+];
