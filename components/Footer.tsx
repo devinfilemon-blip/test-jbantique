@@ -5,6 +5,7 @@ import SiteContainer from "./SiteContainer";
 
 const POLICY_LINKS = [
   { label: "About Us", href: "/about" },
+  { label: "Collection Club", href: "/collection-club" },
   { label: "Blog", href: "/blog" },
   { label: "Shipping Policy", href: "/about/shipping" },
   { label: "Payment Options", href: "/about/payment" },

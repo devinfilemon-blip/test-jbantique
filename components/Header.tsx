@@ -40,12 +40,14 @@ const NAV_LINKS: NavLink[] = [
     ],
   },
   { label: "New Arrivals", href: "/new-arrivals", highlight: true },
+  { label: "Club", href: "/collection-club", mobileLabel: "Collection Club" },
   { label: "Blog", href: "/blog" },
 ];
 
 function isLinkActive(pathname: string, link: NavLink): boolean {
   if (link.href === "/") return pathname === "/";
   if (link.href === "/new-arrivals") return pathname.startsWith("/new-arrivals");
+  if (link.href === "/collection-club") return pathname.startsWith("/collection-club");
   if (link.href === "/blog") return pathname.startsWith("/blog");
   if (link.label === "Categories") {
     return (
