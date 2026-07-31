@@ -25,8 +25,15 @@ export default function WishlistButton({
 
   const iconSize = size === "sm" ? "w-4 h-4" : "w-5 h-5";
 
-  const toneClass =
-    variant === "light"
+  const toneClass = showLabel
+    ? variant === "light"
+      ? saved
+        ? "text-red-500"
+        : "text-black hover:text-red-500"
+      : saved
+        ? "text-red-400"
+        : "text-white/85 hover:text-[#FFD700]"
+    : variant === "light"
       ? saved
         ? "text-red-500"
         : "text-black hover:text-red-500"

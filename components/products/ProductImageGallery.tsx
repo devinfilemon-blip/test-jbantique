@@ -74,10 +74,10 @@ export default function ProductImageGallery({
                 key={`${src}-${index}`}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`relative aspect-square w-16 rounded-lg border-2 overflow-hidden bg-white transition-colors ${
+                className={`relative aspect-square w-16 rounded-lg border-2 overflow-hidden bg-black/40 transition-colors ${
                   index === activeIndex
                     ? "border-[#FFD700] ring-1 ring-[#FFD700]/40"
-                    : "border-gray-200 hover:border-gray-400"
+                    : "border-white/15 hover:border-white/35"
                 }`}
                 aria-label={`View image ${index + 1}`}
               >
@@ -90,7 +90,7 @@ export default function ProductImageGallery({
         <div className="flex-1 min-w-0">
           <div
             ref={mainRef}
-            className="relative aspect-square bg-white rounded-xl overflow-hidden cursor-zoom-in group"
+            className="relative aspect-square rounded-xl overflow-hidden cursor-zoom-in group border border-white/10 bg-black/40"
             onMouseEnter={() => setLensVisible(true)}
             onMouseLeave={() => setLensVisible(false)}
             onMouseMove={handleMouseMove}
@@ -142,8 +142,8 @@ export default function ProductImageGallery({
                   key={`mobile-${src}-${index}`}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`relative shrink-0 w-14 h-14 rounded-lg border-2 overflow-hidden bg-white ${
-                    index === activeIndex ? "border-[#FFD700]" : "border-gray-200"
+                  className={`relative shrink-0 w-14 h-14 rounded-lg border-2 overflow-hidden bg-black/40 ${
+                    index === activeIndex ? "border-[#FFD700]" : "border-white/15"
                   }`}
                 >
                   <Image src={src} alt="" fill className="object-contain p-1" sizes="56px" />
@@ -256,7 +256,7 @@ export default function ProductImageGallery({
                     setActiveIndex(index);
                     setZoomLevel(1);
                   }}
-                  className={`relative shrink-0 w-12 h-12 rounded border-2 overflow-hidden bg-white ${
+                  className={`relative shrink-0 w-12 h-12 rounded border-2 overflow-hidden bg-black/40 ${
                     index === activeIndex ? "border-[#FFD700]" : "border-white/30"
                   }`}
                 >

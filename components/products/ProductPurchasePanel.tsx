@@ -14,14 +14,32 @@ const CATEGORY_LABELS: Record<string, string> = {
 function PaymentLogos() {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4" aria-label="Accepted payment methods">
-      <img src="/payments/apple-pay.svg" alt="Apple Pay" className="h-5 w-auto sm:h-6" width={80} height={32} />
-      <img src="/payments/google-pay.svg" alt="Google Pay" className="h-5 w-auto sm:h-6" width={72} height={28} />
-      <img src="/payments/klarna.svg" alt="Klarna" className="h-5 w-auto sm:h-6" width={90} height={32} />
+      <img
+        src="/payments/apple-pay.svg"
+        alt="Apple Pay"
+        className="h-5 w-auto brightness-0 invert opacity-90 sm:h-6"
+        width={80}
+        height={32}
+      />
+      <img
+        src="/payments/google-pay.svg"
+        alt="Google Pay"
+        className="h-5 w-auto brightness-0 invert opacity-90 sm:h-6"
+        width={72}
+        height={28}
+      />
+      <img
+        src="/payments/klarna.svg"
+        alt="Klarna"
+        className="h-5 w-auto brightness-0 invert opacity-90 sm:h-6"
+        width={90}
+        height={32}
+      />
       <span className="inline-flex items-center" title="Mastercard" aria-label="Mastercard">
         <span className="h-5 w-5 rounded-full bg-[#eb001b] sm:h-6 sm:w-6" aria-hidden />
         <span className="-ml-2.5 h-5 w-5 rounded-full bg-[#f79e1b] sm:-ml-3 sm:h-6 sm:w-6" aria-hidden />
       </span>
-      <span className="text-sm font-bold italic tracking-wide text-[#1a1f71] sm:text-base" title="Visa">
+      <span className="text-sm font-bold italic tracking-wide text-white/90 sm:text-base" title="Visa">
         VISA
       </span>
     </div>
@@ -57,11 +75,11 @@ function TrustBadges() {
   ];
 
   return (
-    <div className="grid grid-cols-3 divide-x divide-gray-200 border-y border-gray-200 py-4">
+    <div className="grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4">
       {items.map((item) => (
         <div key={item.label} className="flex flex-col items-center gap-2 px-2 text-center">
-          <span className="text-gray-700">{item.icon}</span>
-          <span className="text-[11px] leading-snug text-gray-700 sm:text-xs">{item.label}</span>
+          <span className="text-[#FFD700]/90">{item.icon}</span>
+          <span className="text-[11px] leading-snug text-white/70 sm:text-xs">{item.label}</span>
         </div>
       ))}
     </div>
@@ -120,7 +138,7 @@ function ShareButtons({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm font-semibold text-black">Share:</span>
+      <span className="text-sm font-semibold text-white">Share:</span>
       <div className="flex items-center gap-2.5">
         {links.map((link) => (
           <a
@@ -129,7 +147,7 @@ function ShareButtons({ url, title }: { url: string; title: string }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Share on ${link.label}`}
-            className="text-gray-600 transition-colors hover:text-black"
+            className="text-white/60 transition-colors hover:text-[#FFD700]"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               {link.icon}
@@ -158,21 +176,21 @@ export default function ProductPurchasePanel({
   const increase = () => setQuantity((q) => Math.min(maxStock, q + 1));
 
   return (
-    <div className="rounded-lg bg-white p-4 sm:p-5 text-black shadow-sm">
-      <p className="mb-5 text-sm leading-relaxed text-gray-700">{product.description}</p>
+    <div className="rounded-xl border border-white/10 bg-black/50 p-4 text-white shadow-sm backdrop-blur-sm sm:p-5">
+      <p className="mb-5 text-sm leading-relaxed text-white/75">{product.description}</p>
 
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-        <div className="flex shrink-0 items-stretch border border-gray-300">
+        <div className="flex shrink-0 items-stretch overflow-hidden rounded-md border border-white/20 bg-black/40">
           <button
             type="button"
             onClick={decrease}
             disabled={quantity <= 1 || outOfStock}
             aria-label="Decrease quantity"
-            className="flex min-h-11 min-w-11 items-center justify-center px-3 text-lg text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex min-h-11 min-w-11 items-center justify-center px-3 text-lg text-white/80 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             −
           </button>
-          <span className="flex min-w-12 items-center justify-center border-x border-gray-300 px-3 text-sm font-medium">
+          <span className="flex min-w-12 items-center justify-center border-x border-white/20 px-3 text-sm font-medium text-white">
             {quantity}
           </span>
           <button
@@ -180,7 +198,7 @@ export default function ProductPurchasePanel({
             onClick={increase}
             disabled={quantity >= maxStock || outOfStock}
             aria-label="Increase quantity"
-            className="flex min-h-11 min-w-11 items-center justify-center px-3 text-lg text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex min-h-11 min-w-11 items-center justify-center px-3 text-lg text-white/80 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             +
           </button>
@@ -191,7 +209,6 @@ export default function ProductPurchasePanel({
           quantity={quantity}
           disabled={outOfStock}
           redirectToCart
-          variant="product"
           className="min-h-11 flex-1 px-6 text-sm font-semibold uppercase tracking-wide"
         />
       </div>
@@ -203,13 +220,15 @@ export default function ProductPurchasePanel({
       <TrustBadges />
 
       <div className="mt-4 mb-5">
-        <WishlistButton productId={product.id} variant="light" showLabel />
+        <WishlistButton productId={product.id} variant="dark" showLabel />
       </div>
 
-      <div className="space-y-3 border-t border-gray-200 pt-4">
-        <p className="text-sm">
-          <span className="font-semibold">Category:</span>{" "}
-          <span className="font-semibold uppercase tracking-wide">{categoryLabel}</span>
+      <div className="space-y-3 border-t border-white/10 pt-4">
+        <p className="text-sm text-white/80">
+          <span className="font-semibold text-white">Category:</span>{" "}
+          <span className="font-semibold uppercase tracking-wide text-[#FFD700]">
+            {categoryLabel}
+          </span>
         </p>
         <ShareButtons url={shareUrl} title={product.name} />
       </div>
