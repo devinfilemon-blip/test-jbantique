@@ -62,7 +62,9 @@ export default async function HomePage() {
         <div className="text-center text-white max-w-md">
           <h1 className="text-2xl font-semibold mb-3">Store temporarily unavailable</h1>
           <p className="text-white/70 text-sm">
-            Database connection issue. Check Hostinger environment variables and redeploy.
+            Database engine issue on the server. In Hostinger, restart the Node.js app. Also make
+            sure the product <code className="text-white/90">slug</code> column exists (run{" "}
+            <code className="text-white/90">prisma/add-product-slug.sql</code> in phpMyAdmin).
           </p>
         </div>
       </div>
