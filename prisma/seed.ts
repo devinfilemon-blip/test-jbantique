@@ -2,6 +2,7 @@ import { readFile } from "fs/promises";
 import path from "path";
 import { PrismaClient } from "../lib/generated/prisma";
 import type { Order, Product } from "../lib/types";
+import { slugifyProductName } from "../lib/types";
 import type { Review } from "../lib/reviews";
 import type { User } from "../lib/users";
 
@@ -36,6 +37,7 @@ async function seedProducts() {
       create: {
         id: product.id,
         name: product.name,
+        slug: product.slug || slugifyProductName(product.name) || product.id,
         price: product.price,
         description: product.description,
         image: images?.[0] ?? product.image,

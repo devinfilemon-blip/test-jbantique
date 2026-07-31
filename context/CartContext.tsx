@@ -27,18 +27,22 @@ const STORAGE_KEY = "jbantique_cart";
 function normalizeCartItems(raw: unknown): CartItem[] {
   if (!Array.isArray(raw)) return [];
   return raw
-    .map((item) => {
+    .map((item): CartItem | null => {
       if (!item || typeof item !== "object") return null;
       const row = item as Partial<CartItem>;
       if (!row.productId || !row.name || typeof row.price !== "number") return null;
       const qty = Number(row.quantity);
-      return {
+      const normalized: CartItem = {
         productId: row.productId,
         name: row.name,
         price: row.price,
         image: row.image ?? "",
         quantity: Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 1,
       };
+      if (typeof row.slug === "string" && row.slug) {
+        normalized.slug = row.slug;
+      }
+      return normalized;
     })
     .filter((item): item is CartItem => item !== null);
 }
@@ -88,7 +92,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (existing) {
         return prev.map((i) =>
           i.productId === item.productId
-            ? { ...i, quantity: i.quantity + qty }
+            ? {
+                ...i,
+                slug: item.slug ?? i.slug,
+                quantity: i.quantity + qty,
+              }
             : i
         );
       }
@@ -96,6 +104,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         {
           productId: item.productId,
+          slug: item.slug,
           name: item.name,
           price: Number(item.price) || 0,
           image: item.image ?? "",

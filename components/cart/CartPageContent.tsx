@@ -101,7 +101,7 @@ export default function CartPageContent({
                         )}
                       </div>
                       <Link
-                        href={`/products/${item.productId}`}
+                        href={`/products/${item.slug || item.productId}`}
                         className="text-sm sm:text-base font-medium text-gray-900 hover:text-[#2879fe] line-clamp-3 leading-snug"
                       >
                         {item.name}

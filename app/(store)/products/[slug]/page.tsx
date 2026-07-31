@@ -1,6 +1,11 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getProductById, getProducts, getRelatedProducts } from "@/lib/products";
+import { notFound, redirect } from "next/navigation";
+import {
+  getProductById,
+  getProductBySlug,
+  getProducts,
+  getRelatedProducts,
+} from "@/lib/products";
 import { formatPrice } from "@/lib/format";
 import { getSubcategories } from "@/lib/categories";
 import {
@@ -26,14 +31,28 @@ const CONDITION_LABELS: Record<string, string> = {
   fair: "Fair",
 };
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 export default async function ProductPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { id } = await params;
-  const [product, allProducts] = await Promise.all([getProductById(id), getProducts()]);
+  const { slug } = await params;
+
+  let product = await getProductBySlug(slug);
+
+  if (!product && UUID_RE.test(slug)) {
+    const byId = await getProductById(slug);
+    if (byId?.slug) {
+      redirect(`/products/${byId.slug}`);
+    }
+  }
+
   if (!product) notFound();
+
+  const allProducts = await getProducts();
 
   const subcategories = getSubcategories(product.category);
   const subLabel = subcategories.find((s) => s.slug === product.subcategory)?.label;
@@ -50,7 +69,7 @@ export default async function ProductPage({
   const related = getRelatedProducts(allProducts, product.id, 6);
   const categoryLabel =
     subLabel?.toUpperCase() ?? CATEGORY_LABELS[product.category] ?? product.category.toUpperCase();
-  const shareUrl = `https://jbantique.com/products/${product.id}`;
+  const shareUrl = `https://jbantique.com/products/${product.slug}`;
 
   return (
     <>

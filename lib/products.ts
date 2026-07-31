@@ -8,7 +8,20 @@ import { validateProductInput } from "./admin-product";
 import { getProductSubcategorySlugs, productBelongsToCategory, productMatchesSubcategory, resolvePrimaryShopCategory } from "./categories";
 import { prisma } from "./db";
 import type { Product, ProductCategory, ProductInput } from "./types";
+import { slugifyProductName } from "./types";
 import type { Product as DbProduct } from "@/lib/generated/prisma";
+
+async function ensureUniqueProductSlug(baseSlug: string, excludeId?: string): Promise<string> {
+  let slug = baseSlug || "product";
+  let suffix = 1;
+
+  while (true) {
+    const existing = await prisma.product.findUnique({ where: { slug } });
+    if (!existing || existing.id === excludeId) return slug;
+    suffix += 1;
+    slug = `${baseSlug}-${suffix}`;
+  }
+}
 
 function parseImages(value: string | null | undefined): string[] | undefined {
   if (!value) return undefined;
@@ -86,6 +99,7 @@ function rowToProduct(row: DbProduct & { subcategories?: string | null }): Produ
   return normalizeStoredProduct({
     id: row.id,
     name: row.name,
+    slug: row.slug || slugifyProductName(row.name) || row.id,
     price: row.price,
     description: row.description,
     image: imageList[0] ?? row.image,
@@ -107,7 +121,10 @@ function rowToProduct(row: DbProduct & { subcategories?: string | null }): Produ
   });
 }
 
-function normalizeProductInput(input: ProductInput): Omit<Product, "id" | "createdAt"> {
+function normalizeProductInput(
+  input: ProductInput,
+  existingSlug?: string | null
+): Omit<Product, "id" | "createdAt"> {
   const featured = input.featured ?? false;
   const price = input.price;
   const imageList =
@@ -126,9 +143,15 @@ function normalizeProductInput(input: ProductInput): Omit<Product, "id" | "creat
 
   const subcategorySlugs = normalizeSubcategorySlugs(input);
   const primary = resolvePrimaryShopCategory(subcategorySlugs);
+  const name = input.name.trim();
+  const slug =
+    slugifyProductName(input.slug || existingSlug || name) ||
+    slugifyProductName(name) ||
+    "product";
 
   return {
-    name: input.name.trim(),
+    name,
+    slug,
     price,
     description: input.description.trim(),
     image: primaryImage,
@@ -162,6 +185,7 @@ function toDbProductData(data: Omit<Product, "id" | "createdAt">) {
 
   return {
     name: data.name,
+    slug: data.slug,
     price: data.price,
     description: data.description,
     image: data.image,
@@ -218,12 +242,18 @@ export async function getProductById(id: string): Promise<Product | undefined> {
   return row ? rowToProduct(row) : undefined;
 }
 
+export async function getProductBySlug(slug: string): Promise<Product | undefined> {
+  const row = await prisma.product.findUnique({ where: { slug } });
+  return row ? rowToProduct(row) : undefined;
+}
+
 export async function createProduct(input: ProductInput): Promise<Product> {
   const normalized = normalizeProductInput(input);
+  const slug = await ensureUniqueProductSlug(normalized.slug);
   const row = await prisma.product.create({
     data: {
       id: crypto.randomUUID(),
-      ...toDbProductData(normalized),
+      ...toDbProductData({ ...normalized, slug }),
     },
   });
   return rowToProduct(row);
@@ -236,34 +266,63 @@ export async function updateProduct(
   const existing = await prisma.product.findUnique({ where: { id } });
   if (!existing) return null;
 
-  const merged = normalizeProductInput({
-    name: input.name ?? existing.name,
-    price: input.price ?? existing.price,
-    description: input.description ?? existing.description,
-    image: input.image ?? existing.image,
-    images: input.images ?? parseImages(existing.images) ?? undefined,
-    country: input.country ?? existing.country,
-    category: (input.category ?? existing.category) as ProductInput["category"],
-    subcategory: input.subcategory ?? existing.subcategory,
-    subcategories:
-      input.subcategories ??
-      parseSubcategories((existing as DbProduct & { subcategories?: string | null }).subcategories),
-    year: input.year ?? existing.year,
-    rarity: (input.rarity ?? existing.rarity) as ProductInput["rarity"],
-    condition: (input.condition ?? existing.condition) as ProductInput["condition"],
-    compareAtPrice: input.compareAtPrice ?? existing.compareAtPrice ?? undefined,
-    featured: input.featured ?? existing.featured,
-    isNewArrival: input.isNewArrival ?? existing.isNewArrival,
-    isTrending: input.isTrending ?? existing.isTrending,
-    stock: input.stock ?? existing.stock,
-    soldOut: input.soldOut ?? existing.soldOut,
-  });
+  const shouldRefreshSlug =
+    input.slug !== undefined || (input.name !== undefined && input.name.trim() !== existing.name);
+
+  const merged = normalizeProductInput(
+    {
+      name: input.name ?? existing.name,
+      slug: shouldRefreshSlug
+        ? input.slug ?? input.name ?? existing.slug ?? existing.name
+        : existing.slug ?? existing.name,
+      price: input.price ?? existing.price,
+      description: input.description ?? existing.description,
+      image: input.image ?? existing.image,
+      images: input.images ?? parseImages(existing.images) ?? undefined,
+      country: input.country ?? existing.country,
+      category: (input.category ?? existing.category) as ProductInput["category"],
+      subcategory: input.subcategory ?? existing.subcategory,
+      subcategories:
+        input.subcategories ??
+        parseSubcategories((existing as DbProduct & { subcategories?: string | null }).subcategories),
+      year: input.year ?? existing.year,
+      rarity: (input.rarity ?? existing.rarity) as ProductInput["rarity"],
+      condition: (input.condition ?? existing.condition) as ProductInput["condition"],
+      compareAtPrice: input.compareAtPrice ?? existing.compareAtPrice ?? undefined,
+      featured: input.featured ?? existing.featured,
+      isNewArrival: input.isNewArrival ?? existing.isNewArrival,
+      isTrending: input.isTrending ?? existing.isTrending,
+      stock: input.stock ?? existing.stock,
+      soldOut: input.soldOut ?? existing.soldOut,
+    },
+    existing.slug
+  );
+
+  const slug = shouldRefreshSlug
+    ? await ensureUniqueProductSlug(merged.slug, id)
+    : existing.slug || (await ensureUniqueProductSlug(merged.slug, id));
 
   const row = await prisma.product.update({
     where: { id },
-    data: toDbProductData(merged),
+    data: toDbProductData({ ...merged, slug }),
   });
   return rowToProduct(row);
+}
+
+export async function backfillProductSlugs(): Promise<number> {
+  const rows = await prisma.product.findMany({
+    where: { OR: [{ slug: null }, { slug: "" }] },
+    select: { id: true, name: true },
+  });
+
+  let updated = 0;
+  for (const row of rows) {
+    const base = slugifyProductName(row.name) || "product";
+    const slug = await ensureUniqueProductSlug(base, row.id);
+    await prisma.product.update({ where: { id: row.id }, data: { slug } });
+    updated += 1;
+  }
+  return updated;
 }
 
 export async function deleteProduct(id: string): Promise<boolean> {
@@ -288,31 +347,35 @@ export async function deleteProducts(ids: string[]): Promise<number> {
 export async function upsertProductFromImport(
   input: ProductInput & { id?: string }
 ): Promise<"created" | "updated"> {
-  const normalized = normalizeProductInput(input);
-
   if (input.id) {
     const existing = await prisma.product.findUnique({ where: { id: input.id } });
     if (existing) {
+      const normalized = normalizeProductInput(input, existing.slug);
+      const slug = await ensureUniqueProductSlug(normalized.slug, input.id);
       await prisma.product.update({
         where: { id: input.id },
-        data: toDbProductData(normalized),
+        data: toDbProductData({ ...normalized, slug }),
       });
       return "updated";
     }
 
+    const normalized = normalizeProductInput(input);
+    const slug = await ensureUniqueProductSlug(normalized.slug);
     await prisma.product.create({
       data: {
         id: input.id,
-        ...toDbProductData(normalized),
+        ...toDbProductData({ ...normalized, slug }),
       },
     });
     return "created";
   }
 
+  const normalized = normalizeProductInput(input);
+  const slug = await ensureUniqueProductSlug(normalized.slug);
   await prisma.product.create({
     data: {
       id: crypto.randomUUID(),
-      ...toDbProductData(normalized),
+      ...toDbProductData({ ...normalized, slug }),
     },
   });
   return "created";

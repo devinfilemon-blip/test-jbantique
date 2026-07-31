@@ -40,7 +40,7 @@ export default function ProductCard({
 
     return (
       <div className="product-listing-card group flex flex-col h-full rounded-2xl border border-white/10 bg-black/50 overflow-hidden transition-all duration-300 hover:border-[#FFD700]/40 hover:shadow-lg hover:shadow-[#FFD700]/5 hover:-translate-y-1">
-        <Link href={`/products/${product.id}`} className="block shrink-0">
+        <Link href={`/products/${product.slug}`} className="block shrink-0">
           <div className="relative aspect-square bg-white/5 p-4 overflow-hidden">
             <div className="relative w-full h-full bg-white rounded-lg overflow-hidden">
               <Image
@@ -75,7 +75,7 @@ export default function ProductCard({
         </Link>
 
         <div className="flex flex-col flex-1 p-4">
-          <Link href={`/products/${product.id}`} className="block flex-1">
+          <Link href={`/products/${product.slug}`} className="block flex-1">
             <div className="flex items-center gap-1.5 mb-2 h-5 shrink-0">
               <svg className="w-4 h-4 text-[#FFD700] shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -118,7 +118,7 @@ export default function ProductCard({
 
   return (
     <div className="product-card-compact group flex flex-col h-full w-full min-w-0 bg-black">
-      <Link href={`/products/${product.id}`} className="block shrink-0">
+      <Link href={`/products/${product.slug}`} className="block shrink-0">
         <div className="relative aspect-square bg-black overflow-hidden">
           <Image
             src={product.image}
@@ -146,7 +146,7 @@ export default function ProductCard({
       </Link>
 
       <div className="flex flex-col flex-1 pt-2.5 sm:pt-3 pb-3 sm:pb-4 px-0.5 sm:px-1 min-h-0">
-        <Link href={`/products/${product.id}`} className="block">
+        <Link href={`/products/${product.slug}`} className="block">
           <h3 className="text-white text-xs sm:text-sm font-normal leading-snug sm:leading-[22px] line-clamp-2 sm:line-clamp-3 min-h-[2.5rem] sm:min-h-[4.125rem] hover:text-[#2879fe] transition-colors">
             {product.name}
           </h3>

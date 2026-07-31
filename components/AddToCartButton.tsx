@@ -41,6 +41,7 @@ export default function AddToCartButton({
         addItem(
           {
             productId: product.id,
+            slug: product.slug,
             name: product.name,
             price: product.price,
             image: product.image,

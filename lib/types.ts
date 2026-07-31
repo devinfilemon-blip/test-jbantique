@@ -16,6 +16,7 @@ export type ProductCondition =
 export interface Product {
   id: string;
   name: string;
+  slug: string;
   price: number;
   description: string;
   image: string;
@@ -38,10 +39,21 @@ export interface Product {
 
 export interface CartItem {
   productId: string;
+  slug?: string;
   name: string;
   price: number;
   image: string;
   quantity: number;
+}
+
+export function slugifyProductName(name: string): string {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 export interface OrderItem {
@@ -88,6 +100,7 @@ export interface OrderInput {
 
 export interface ProductInput {
   name: string;
+  slug?: string;
   price: number;
   description: string;
   image: string;
